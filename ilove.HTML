@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Cumpleaños</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: radial-gradient(circle at center, #12002e, #050012, #000);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* CANVAS GALAXIA */
+canvas {
+    position: absolute;
+    inset: 0;
+}
+
+/* CONTENEDOR */
+.centro {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    text-align: center;
+}
+
+/* TÍTULO */
+.titulo {
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #ffd6ff;
+    text-shadow: 0 0 15px #ff9de6, 0 0 30px #7f7cff;
+    animation: palpitar 2s infinite;
+}
+
+@keyframes palpitar {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* MARCO */
+.marco {
+    position: relative;
+    padding: 20px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255,200,255,0.9);
+    display: none;
+}
+
+/* FOTO */
+.marco img {
+    max-width: 320px;
+    border-radius: 18px;
+}
+
+/* TULIPANES */
+.tulipan {
+    position: absolute;
+    font-size: 28px;
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.t1 { top: -18px; left: -18px; }
+.t2 { top: -18px; right: -18px; }
+.t3 { bottom: -18px; left: -18px; }
+.t4 { bottom: -18px; right: -18px; }
+
+@keyframes flotar {
+    0% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+    100% { transform: translateY(0) rotate(0); }
+}
+
+/* MENSAJE */
+#mensaje {
+    margin-top: 20px;
+    font-size: 26px;
+    color: #ffd6ff;
+}
+
+/* BOTÓN */
+button {
+    margin-top: 30px;
+    padding: 15px 35px;
+    font-size: 20px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff8bdc, #9f7bff, #6dfcff);
+    color: white;
+    box-shadow: 0 0 35px rgba(200,150,255,1);
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="galaxia"></canvas>
+
+<div class="centro">
+    <div class="titulo" id="titulo">🎉 Feliz Cumpleaños 🎉</div>
+
+    <div class="marco" id="marco">
+        <span class="tulipan t1">🌷</span>
+        <span class="tulipan t2">🌷</span>
+        <span class="tulipan t3">🌷</span>
+        <span class="tulipan t4">🌷</span>
+        <img id="foto">
+    </div>
+
+    <div id="mensaje"></div>
+    <button onclick="accion()">🌌 Presióname 🌷</button>
+</div>
+
+<script>
+/* GALAXIA */
+const canvas = document.getElementById("galaxia");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let estrellas = [];
+
+function crearGalaxia() {
+    estrellas = [];
+    for (let i = 0; i < 1400; i++) {
+        estrellas.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 1.6,
+            o: Math.random(),
+            c: `hsl(${220 + Math.random()*120},100%,70%)`
+        });
+    }
+}
+
+function animarGalaxia() {
+    ctx.fillStyle = "rgba(0,0,0,0.3)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    estrellas.forEach(e => {
+        ctx.beginPath();
+        ctx.fillStyle = e.c;
+        ctx.globalAlpha = e.o;
+        ctx.arc(e.x, e.y, e.r, 0, Math.PI*2);
+        ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animarGalaxia);
+}
+
+/* BOTÓN POR PASOS */
+let estado = 0;
+
+function accion() {
+    const titulo = document.getElementById("titulo");
+    const marco = document.getElementById("marco");
+    const foto = document.getElementById("foto");
+    const mensaje = document.getElementById("mensaje");
+
+    estado++;
+
+    if (estado === 1) {
+        titulo.innerHTML = "✨ Felices 19 añitos, niña hermosa ✨";
+    }
+    else if (estado === 2) {
+        marco.style.display = "block";
+        foto.src = "foto1.jpeg";
+ mensaje.innerHTML = "💫linda,hermosa,preciosa te amooo 💖 ";
+   
+    }
+    else if (estado === 3) {
+        foto.src = "foto2.jpeg";
+        mensaje.innerHTML = "🌷Gracias por llegar a mi vida<br>iloveeeee 💖";
+    }
+}
+
+crearGalaxia();
+animarGalaxia();
+
+window.onresize = () => {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    crearGalaxia();
+};
+</script>
+
+</body>
+</html>
